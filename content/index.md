@@ -2,6 +2,6 @@
 title: Welcome
 ---
 
-This is my garden: notes that grow over time.
+This is my night sky: notes that grow over time.
 
-New here? Start with [[How this garden works]].
+New here? Start with [[How this night sky works]].

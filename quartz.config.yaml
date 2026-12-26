@@ -1,6 +1,6 @@
 extends: default
 configuration:
-  pageTitle: Iniyan's garden
+  pageTitle: Iniyan's Night Sky
   baseUrl: tamil-07.github.io
   analytics: null
   theme:
