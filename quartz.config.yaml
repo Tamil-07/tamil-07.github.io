@@ -36,3 +36,19 @@ plugins:
       links:
         GitHub: null
         Discord Community: null
+  - source: "@quartz-community/explorer"
+    enabled: false
+  - source: "@quartz-community/reader-mode"
+    enabled: false
+  - source: "@quartz-community/breadcrumbs"
+    enabled: false
+  - source: "@quartz-community/spacer"
+    enabled: false
+  - source: "@quartz-community/graph"
+    enabled: false
+  - source: "@quartz-community/backlinks"
+    enabled: false
+  - source: "@quartz-community/content-meta"
+    enabled: false
+  - source: "@quartz-community/table-of-contents"
+    enabled: false

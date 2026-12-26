@@ -1,0 +1,17 @@
+{
+  "name": "note-line",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": { ".": "./dist/index.js", "./components": "./dist/components/index.js", "./package.json": "./package.json" },
+  "main": "./dist/index.js",
+  "peerDependencies": { "preact": "^10.0.0" },
+  "quartz": {
+    "name": "note-line",
+    "displayName": "Note line",
+    "category": "component",
+    "version": "1.0.0",
+    "quartzVersion": ">=5.0.0",
+    "components": { "NoteLine": { "displayName": "Note line", "defaultPosition": "beforeBody", "defaultPriority": 20 } }
+  }
+}

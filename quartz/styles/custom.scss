@@ -1,0 +1,162 @@
+@use "./variables.scss" as *;
+
+// Quiet notebook: one column of writing, with a hand-plotted star chart at the end.
+
+#quartz-root.page {
+  max-width: none;
+
+  & > #quartz-body {
+    display: block;
+    max-width: 41rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  // The top line: the site's name, then search and dark mode as small icons
+  & > #quartz-body .sidebar.left {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: auto;
+    height: auto;
+    padding: 2.25rem 0 0;
+  }
+  & > #quartz-body .sidebar.right { display: none; }
+  & .center, & footer { min-width: 0; max-width: none; margin: 0; }
+  & .page-header { margin: 5.5rem 0 0; }
+  & .center > hr { display: none; }
+}
+
+.page-title {
+  font-size: 1.1rem;
+  margin: 0;
+  white-space: nowrap;
+  a { color: var(--dark); }
+}
+
+.search {
+  flex-grow: 0;
+  .search-button {
+    width: 2.75rem;
+    height: 2.75rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    p { display: none; }
+    svg { margin: 0; }
+  }
+}
+.darkmode { margin-right: -0.75rem; width: 2.75rem; height: 2.75rem; display: flex; align-items: center; justify-content: center; svg { position: static; } }
+
+.article-title { font-size: 2.4rem; line-height: 1.15; margin: 0; text-wrap: balance; }
+
+.note-line {
+  margin: 0.9rem 0 0;
+  color: var(--darkgray);
+  font-size: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 1.25rem;
+  .stage { display: inline-flex; align-items: center; gap: 0.5rem; }
+  i { width: 10px; height: 10px; }
+}
+
+article {
+  margin-top: 2.25rem;
+  font-size: 1.2rem;
+  line-height: 1.65;
+  p, li { line-height: 1.65; }
+  a.internal {
+    background: none;
+    padding: 0;
+    border-radius: 0;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+  }
+}
+
+// A note's stage, shown as how fully its star is inked
+.note-line i, .star i {
+  display: block;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  background: currentColor;
+}
+.stage-faint i { background: var(--light); }
+.stage-rising i { background: linear-gradient(to top, currentColor 50%, var(--light) 50%); }
+
+.after-note {
+  margin-top: 4rem;
+  h2 { font-size: 1.1rem; margin: 0 0 0.5rem; }
+  section ul { list-style: none; margin: 0; padding: 0; }
+  section li { margin: 0; border-bottom: 1px solid var(--lightgray); }
+  section a { display: block; padding: 0.7rem 0; font-size: 1.1rem; font-weight: inherit; background: none; }
+  section + .star-map, .star-map + section { margin-top: 3rem; }
+}
+
+.star-map {
+  position: relative;
+  height: 13rem;
+  &.some { height: 25rem; }
+  &.many { height: 30rem; }
+  svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  line { stroke: var(--gray); stroke-width: 1px; vector-effect: non-scaling-stroke; opacity: 0.55; }
+  line.near { opacity: 1; }
+  .star {
+    position: absolute;
+    transform: translate(-50%, -22px);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 44px;
+    color: var(--secondary);
+    background: none;
+    font-weight: inherit;
+    i { width: var(--s); height: var(--s); margin: calc(22px - var(--s) / 2) 0; }
+    span {
+      margin-top: calc(var(--s, 10px) / 2 - 14px);
+      max-width: 8.5rem;
+      font-size: 0.95rem;
+      line-height: 1.2;
+      text-align: center;
+      text-wrap: balance;
+      color: var(--darkgray);
+      text-shadow: 0 0 3px var(--light), 0 0 3px var(--light), 0 0 3px var(--light), 0 0 5px var(--light);
+    }
+    &:not(.named) span { visibility: hidden; }
+    &:hover, &:focus-visible { z-index: 2; span { visibility: visible; color: var(--dark); text-decoration: underline; } }
+    &.here { color: var(--tertiary); span { color: var(--dark); } }
+  }
+}
+
+// Front page: the introduction leads, in large type
+body[data-slug="index"] .center {
+  .article-title { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .page-header { margin-top: 3.5rem; }
+  article .el-p:first-child p { font-size: 1.9rem; line-height: 1.35; color: var(--dark); text-wrap: balance; margin-top: 0; }
+}
+
+footer { margin: 5rem 0 3rem !important; font-size: 0.95rem; ul { display: none; } }
+
+:focus-visible { outline: 2px solid var(--tertiary); outline-offset: 3px; }
+
+@media all and ($mobile) {
+  #quartz-root.page {
+    & > #quartz-body { padding: 0 1.25rem; }
+    & > #quartz-body .sidebar.left { padding-top: 1.25rem; }
+    & .page-header { margin-top: 3.5rem; }
+  }
+  .article-title { font-size: 2rem; }
+  article { font-size: 1.125rem; }
+  body[data-slug="index"] .center article .el-p:first-child p { font-size: 1.6rem; }
+  .star-map .star span { max-width: 6.5rem; font-size: 0.875rem; }
+}

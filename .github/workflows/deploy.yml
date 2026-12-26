@@ -1,4 +1,4 @@
-name: Publish the garden
+name: Publish the site
 on:
   push:
     branches: [main]
@@ -18,6 +18,15 @@ jobs:
         with:
           fetch-depth: 0
       - uses: quartz-community/action@v1
+        with:
+          configuration: |
+            plugins:
+              - source: ${{ github.workspace }}/theme/note-line
+                enabled: true
+                layout: { position: beforeBody, priority: 20 }
+              - source: ${{ github.workspace }}/theme/star-map
+                enabled: true
+                layout: { position: afterBody, priority: 10 }
   deploy:
     needs: build
     environment:
