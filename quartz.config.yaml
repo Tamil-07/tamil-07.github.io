@@ -1,0 +1,39 @@
+extends: default
+configuration:
+  pageTitle: Iniyan's garden
+  baseUrl: tamil-07.github.io
+  analytics: null
+  theme:
+    typography:
+      header: Fraunces
+      body: Newsreader
+      code: IBM Plex Mono
+    colors:
+      lightMode:
+        light: "#fbf8f1"
+        lightgray: "#e8e2d4"
+        gray: "#8d8776"
+        darkgray: "#4a463c"
+        dark: "#26241e"
+        secondary: "#3f6b4f"
+        tertiary: "#b4703c"
+        highlight: rgba(63, 107, 79, 0.10)
+        textHighlight: "#f3dc8a88"
+      darkMode:
+        light: "#171a17"
+        lightgray: "#2f352f"
+        gray: "#7d8579"
+        darkgray: "#d3d3c8"
+        dark: "#f0eee3"
+        secondary: "#93bd9d"
+        tertiary: "#dc9f6c"
+        highlight: rgba(147, 189, 157, 0.12)
+        textHighlight: "#8f762c88"
+plugins:
+  - source: "@quartz-community/footer"
+    enabled: true
+    options:
+      links:
+        GitHub: null
+        Discord Community: null
+        Bear blog: https://iniyan.bearblog.dev
